@@ -1,0 +1,49 @@
+graphrag:
+  llm:
+    type: openai
+    api_key: ${GRAPHRAG_LLM_API_KEY}
+    model: gpt-4
+    max_tokens: 4000
+    temperature: 0.0
+
+  embedding:
+    type: openai
+    api_key: ${GRAPHRAG_EMBEDDING_API_KEY}
+    model: text-embedding-3-large
+    dimension: 1024
+
+  cache:
+    enabled: ${GRAPHRAG_CACHE_ENABLED:-true}
+    type: filesystem
+    path: ./cache
+
+  index:
+    vector_cache_enabled: true
+    sparse_index_enabled: true
+    similarity_threshold: ${GRAPHRAG_SIMILARITY_THRESHOLD:-0.75}
+    max_chain_length: 10
+    max_results: 50
+
+  vector:
+    dimension: 1024
+    algorithm: auto
+    storage_type: memory
+
+  entity_extraction:
+    max_glean_size: 1
+    entity_types:
+      - organization
+      - person
+      - location
+      - event
+      - concept
+      - technology
+
+  relationship_extraction:
+    weight_threshold: 0.5
+    max_depth: 3
+
+  community_report:
+    max_length: 2000
+    min_community_size: 5
+    chain_filtering: true

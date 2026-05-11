@@ -1,0 +1,247 @@
+{
+  "scenario": "S1",
+  "scenario_name": "单跳实体查询",
+  "scenario_description": "查询实体的直接关联节点，验证图数据库一跳查询性能",
+  "queries": [
+    {
+      "id": "S1-G001",
+      "query": "GraphRAG",
+      "description": "查询GraphRAG技术直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Technology", "Organization"]
+      }
+    },
+    {
+      "id": "S1-G002",
+      "query": "Neo4j",
+      "description": "查询Neo4j数据库直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Technology", "Organization"]
+      }
+    },
+    {
+      "id": "S1-G003",
+      "query": "knowledge graph",
+      "description": "查询知识图谱概念直接关联的实体",
+      "expected_entity_type": "Concept",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Concept", "Technology"]
+      }
+    },
+    {
+      "id": "S1-G004",
+      "query": "machine learning",
+      "description": "查询机器学习技术直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Technology", "Concept"]
+      }
+    },
+    {
+      "id": "S1-G005",
+      "query": "database",
+      "description": "查询数据库概念直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Technology"]
+      }
+    },
+    {
+      "id": "S1-G006",
+      "query": "vector search",
+      "description": "查询向量搜索技术直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 3,
+        "must_include_types": ["Technology"]
+      }
+    },
+    {
+      "id": "S1-G007",
+      "query": "embedding",
+      "description": "查询嵌入技术直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 3,
+        "must_include_types": ["Technology", "Concept"]
+      }
+    },
+    {
+      "id": "S1-G008",
+      "query": "LLM",
+      "description": "查询大语言模型直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Technology", "Organization"]
+      }
+    },
+    {
+      "id": "S1-G009",
+      "query": "entity extraction",
+      "description": "查询实体抽取技术直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 3,
+        "must_include_types": ["Technology"]
+      }
+    },
+    {
+      "id": "S1-G010",
+      "query": "relationship graph",
+      "description": "查询关系图谱直接关联的实体",
+      "expected_entity_type": "Concept",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Concept", "Technology"]
+      }
+    },
+    {
+      "id": "S1-G011",
+      "query": "retrieval system",
+      "description": "查询检索系统直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 3,
+        "must_include_types": ["Technology"]
+      }
+    },
+    {
+      "id": "S1-G012",
+      "query": "indexing",
+      "description": "查询索引技术直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 3,
+        "must_include_types": ["Technology"]
+      }
+    },
+    {
+      "id": "S1-G013",
+      "query": "semantic search",
+      "description": "查询语义搜索直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 3,
+        "must_include_types": ["Technology", "Concept"]
+      }
+    },
+    {
+      "id": "S1-G014",
+      "query": "neural network",
+      "description": "查询神经网络直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Technology"]
+      }
+    },
+    {
+      "id": "S1-G015",
+      "query": "natural language",
+      "description": "查询自然语言处理直接关联的实体",
+      "expected_entity_type": "Concept",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Concept", "Technology"]
+      }
+    },
+    {
+      "id": "S1-G016",
+      "query": "graph database",
+      "description": "查询图数据库直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Technology", "Organization"]
+      }
+    },
+    {
+      "id": "S1-G017",
+      "query": "query engine",
+      "description": "查询查询引擎直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 3,
+        "must_include_types": ["Technology"]
+      }
+    },
+    {
+      "id": "S1-G018",
+      "query": "data pipeline",
+      "description": "查询数据管道直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 3,
+        "must_include_types": ["Technology"]
+      }
+    },
+    {
+      "id": "S1-G019",
+      "query": "knowledge base",
+      "description": "查询知识库直接关联的实体",
+      "expected_entity_type": "Concept",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 5,
+        "must_include_types": ["Concept", "Technology"]
+      }
+    },
+    {
+      "id": "S1-G020",
+      "query": "text analysis",
+      "description": "查询文本分析直接关联的实体",
+      "expected_entity_type": "Technology",
+      "max_hops": 1,
+      "top_k": 10,
+      "validation": {
+        "min_results": 3,
+        "must_include_types": ["Technology"]
+      }
+    }
+  ]
+}

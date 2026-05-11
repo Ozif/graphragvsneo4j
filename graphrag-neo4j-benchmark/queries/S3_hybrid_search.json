@@ -1,0 +1,207 @@
+{
+  "scenario": "S3",
+  "scenario_name": "全文+图混合查询",
+  "scenario_description": "结合向量相似度和图结构的混合检索，验证混合搜索能力",
+  "queries": [
+    {
+      "id": "S3-G001",
+      "search_text": "graph retrieval performance",
+      "top_k": 10,
+      "description": "全文+图混合搜索图检索性能相关内容",
+      "validation": {
+        "min_results": 5,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G002",
+      "search_text": "knowledge indexing technology",
+      "top_k": 10,
+      "description": "全文+图混合搜索知识索引技术",
+      "validation": {
+        "min_results": 5,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G003",
+      "search_text": "entity resolution algorithm",
+      "top_k": 10,
+      "description": "全文+图混合搜索实体消歧算法",
+      "validation": {
+        "min_results": 3,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G004",
+      "search_text": "relationship extraction method",
+      "top_k": 10,
+      "description": "全文+图混合搜索关系抽取方法",
+      "validation": {
+        "min_results": 3,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G005",
+      "search_text": "semantic search optimization",
+      "top_k": 10,
+      "description": "全文+图混合搜索语义搜索优化",
+      "validation": {
+        "min_results": 5,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G006",
+      "search_text": "vector database integration",
+      "top_k": 10,
+      "description": "全文+图混合搜索向量数据库集成",
+      "validation": {
+        "min_results": 3,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G007",
+      "search_text": "graph neural network",
+      "top_k": 10,
+      "description": "全文+图混合搜索图神经网络",
+      "validation": {
+        "min_results": 5,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G008",
+      "search_text": "natural language query",
+      "top_k": 10,
+      "description": "全文+图混合搜索自然语言查询",
+      "validation": {
+        "min_results": 5,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G009",
+      "search_text": "knowledge representation",
+      "top_k": 10,
+      "description": "全文+图混合搜索知识表示",
+      "validation": {
+        "min_results": 5,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G010",
+      "search_text": "information retrieval",
+      "top_k": 10,
+      "description": "全文+图混合搜索信息检索",
+      "validation": {
+        "min_results": 5,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G011",
+      "search_text": "embedding similarity",
+      "top_k": 10,
+      "description": "全文+图混合搜索嵌入相似度",
+      "validation": {
+        "min_results": 3,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G012",
+      "search_text": "context aware search",
+      "top_k": 10,
+      "description": "全文+图混合搜索上下文感知搜索",
+      "validation": {
+        "min_results": 3,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G013",
+      "search_text": "multi hop reasoning",
+      "top_k": 10,
+      "description": "全文+图混合搜索多跳推理",
+      "validation": {
+        "min_results": 3,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G014",
+      "search_text": "hybrid retrieval system",
+      "top_k": 10,
+      "description": "全文+图混合搜索混合检索系统",
+      "validation": {
+        "min_results": 5,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G015",
+      "search_text": "graph based indexing",
+      "top_k": 10,
+      "description": "全文+图混合搜索基于图的索引",
+      "validation": {
+        "min_results": 5,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G016",
+      "search_text": "deep learning for graphs",
+      "top_k": 10,
+      "description": "全文+图混合搜索图深度学习",
+      "validation": {
+        "min_results": 5,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G017",
+      "search_text": "scalable graph processing",
+      "top_k": 10,
+      "description": "全文+图混合搜索可扩展图处理",
+      "validation": {
+        "min_results": 3,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G018",
+      "search_text": "graph query optimization",
+      "top_k": 10,
+      "description": "全文+图混合搜索图查询优化",
+      "validation": {
+        "min_results": 3,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G019",
+      "search_text": "real time knowledge graph",
+      "top_k": 10,
+      "description": "全文+图混合搜索实时知识图谱",
+      "validation": {
+        "min_results": 3,
+        "score_threshold": 0.5
+      }
+    },
+    {
+      "id": "S3-G020",
+      "search_text": "distributed graph computation",
+      "top_k": 10,
+      "description": "全文+图混合搜索分布式图计算",
+      "validation": {
+        "min_results": 3,
+        "score_threshold": 0.5
+      }
+    }
+  ]
+}

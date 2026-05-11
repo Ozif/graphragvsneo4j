@@ -1,0 +1,207 @@
+{
+  "scenario": "S5",
+  "scenario_name": "时间窗口过滤",
+  "scenario_description": "基于时间范围的关系筛选，验证时序查询能力",
+  "queries": [
+    {
+      "id": "S5-G001",
+      "entity": "GraphRAG",
+      "days_back": 7,
+      "description": "查询GraphRAG最近7天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G002",
+      "entity": "Neo4j",
+      "days_back": 14,
+      "description": "查询Neo4j最近14天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G003",
+      "entity": "database",
+      "days_back": 30,
+      "description": "查询数据库最近30天的关联关系",
+      "validation": {
+        "min_results": 5,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G004",
+      "entity": "machine learning",
+      "days_back": 7,
+      "description": "查询机器学习最近7天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G005",
+      "entity": "knowledge graph",
+      "days_back": 14,
+      "description": "查询知识图谱最近14天的关联关系",
+      "validation": {
+        "min_results": 5,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G006",
+      "entity": "LLM",
+      "days_back": 7,
+      "description": "查询大语言模型最近7天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G007",
+      "entity": "embedding",
+      "days_back": 30,
+      "description": "查询嵌入技术最近30天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G008",
+      "entity": "semantic search",
+      "days_back": 14,
+      "description": "查询语义搜索最近14天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G009",
+      "entity": "vector search",
+      "days_back": 7,
+      "description": "查询向量搜索最近7天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G010",
+      "entity": "graph database",
+      "days_back": 30,
+      "description": "查询图数据库最近30天的关联关系",
+      "validation": {
+        "min_results": 5,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G011",
+      "entity": "entity extraction",
+      "days_back": 14,
+      "description": "查询实体抽取最近14天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G012",
+      "entity": "neural network",
+      "days_back": 30,
+      "description": "查询神经网络最近30天的关联关系",
+      "validation": {
+        "min_results": 5,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G013",
+      "entity": "retrieval system",
+      "days_back": 7,
+      "description": "查询检索系统最近7天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G014",
+      "entity": "indexing",
+      "days_back": 14,
+      "description": "查询索引技术最近14天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G015",
+      "entity": "knowledge base",
+      "days_back": 30,
+      "description": "查询知识库最近30天的关联关系",
+      "validation": {
+        "min_results": 5,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G016",
+      "entity": "natural language",
+      "days_back": 7,
+      "description": "查询自然语言最近7天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G017",
+      "entity": "text analysis",
+      "days_back": 14,
+      "description": "查询文本分析最近14天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G018",
+      "entity": "relationship graph",
+      "days_back": 30,
+      "description": "查询关系图谱最近30天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G019",
+      "entity": "data pipeline",
+      "days_back": 7,
+      "description": "查询数据管道最近7天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    },
+    {
+      "id": "S5-G020",
+      "entity": "query engine",
+      "days_back": 14,
+      "description": "查询查询引擎最近14天的关联关系",
+      "validation": {
+        "min_results": 3,
+        "date_order": "descending"
+      }
+    }
+  ]
+}

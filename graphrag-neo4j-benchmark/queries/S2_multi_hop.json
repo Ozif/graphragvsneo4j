@@ -1,0 +1,227 @@
+{
+  "scenario": "S2",
+  "scenario_name": "多跳关系推理",
+  "scenario_description": "查询实体间的多层级关系路径，验证图遍历性能",
+  "queries": [
+    {
+      "id": "S2-G001",
+      "source": "GraphRAG",
+      "target": "Neo4j",
+      "max_hops": 3,
+      "description": "查找GraphRAG到Neo4j的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 5
+      }
+    },
+    {
+      "id": "S2-G002",
+      "source": "LLM",
+      "target": "database",
+      "max_hops": 2,
+      "description": "查找LLM到数据库的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 3
+      }
+    },
+    {
+      "id": "S2-G003",
+      "source": "machine learning",
+      "target": "knowledge graph",
+      "max_hops": 3,
+      "description": "查找机器学习到知识图谱的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 4
+      }
+    },
+    {
+      "id": "S2-G004",
+      "source": "embedding",
+      "target": "semantic search",
+      "max_hops": 2,
+      "description": "查找嵌入到语义搜索的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 3
+      }
+    },
+    {
+      "id": "S2-G005",
+      "source": "entity extraction",
+      "target": "knowledge base",
+      "max_hops": 3,
+      "description": "查找实体抽取到知识库的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 4
+      }
+    },
+    {
+      "id": "S2-G006",
+      "source": "neural network",
+      "target": "LLM",
+      "max_hops": 2,
+      "description": "查找神经网络到大语言模型的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 3
+      }
+    },
+    {
+      "id": "S2-G007",
+      "source": "vector search",
+      "target": "indexing",
+      "max_hops": 2,
+      "description": "查找向量搜索到索引技术的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 3
+      }
+    },
+    {
+      "id": "S2-G008",
+      "source": "graph database",
+      "target": "query engine",
+      "max_hops": 3,
+      "description": "查找图数据库到查询引擎的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 4
+      }
+    },
+    {
+      "id": "S2-G009",
+      "source": "retrieval system",
+      "target": "data pipeline",
+      "max_hops": 3,
+      "description": "查找检索系统到数据管道的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 4
+      }
+    },
+    {
+      "id": "S2-G010",
+      "source": "natural language",
+      "target": "text analysis",
+      "max_hops": 2,
+      "description": "查找自然语言处理到文本分析的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 3
+      }
+    },
+    {
+      "id": "S2-G011",
+      "source": "GraphRAG",
+      "target": "knowledge base",
+      "max_hops": 2,
+      "description": "查找GraphRAG到知识库的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 3
+      }
+    },
+    {
+      "id": "S2-G012",
+      "source": "Neo4j",
+      "target": "graph database",
+      "max_hops": 1,
+      "description": "查找Neo4j到图数据库的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 2
+      }
+    },
+    {
+      "id": "S2-G013",
+      "source": "database",
+      "target": "indexing",
+      "max_hops": 1,
+      "description": "查找数据库到索引的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 2
+      }
+    },
+    {
+      "id": "S2-G014",
+      "source": "semantic search",
+      "target": "natural language",
+      "max_hops": 2,
+      "description": "查找语义搜索到自然语言的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 3
+      }
+    },
+    {
+      "id": "S2-G015",
+      "source": "embedding",
+      "target": "neural network",
+      "max_hops": 2,
+      "description": "查找嵌入到神经网络的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 3
+      }
+    },
+    {
+      "id": "S2-G016",
+      "source": "machine learning",
+      "target": "entity extraction",
+      "max_hops": 2,
+      "description": "查找机器学习到实体抽取的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 3
+      }
+    },
+    {
+      "id": "S2-G017",
+      "source": "LLM",
+      "target": "text analysis",
+      "max_hops": 2,
+      "description": "查找LLM到文本分析的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 3
+      }
+    },
+    {
+      "id": "S2-G018",
+      "source": "knowledge graph",
+      "target": "relationship graph",
+      "max_hops": 1,
+      "description": "查找知识图谱到关系图谱的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 2
+      }
+    },
+    {
+      "id": "S2-G019",
+      "source": "vector search",
+      "target": "embedding",
+      "max_hops": 1,
+      "description": "查找向量搜索到嵌入的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 2
+      }
+    },
+    {
+      "id": "S2-G020",
+      "source": "query engine",
+      "target": "retrieval system",
+      "max_hops": 1,
+      "description": "查找查询引擎到检索系统的关联路径",
+      "validation": {
+        "min_paths": 1,
+        "max_path_length": 2
+      }
+    }
+  ]
+}

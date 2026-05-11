@@ -1,0 +1,267 @@
+{
+  "scenario": "S4",
+  "scenario_name": "带权重排序的个性化推荐",
+  "scenario_description": "基于边权重的实体重要性排序，验证推荐算法能力",
+  "queries": [
+    {
+      "id": "S4-G001",
+      "entity": "GraphRAG",
+      "description": "基于权重排序GraphRAG相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5, "Concept": 1.2},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 10,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G002",
+      "entity": "Neo4j",
+      "description": "基于权重排序Neo4j相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5, "Organization": 1.3},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 10,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G003",
+      "entity": "knowledge graph",
+      "description": "基于权重排序知识图谱相关推荐",
+      "weight_rules": {
+        "type_boost": {"Concept": 1.5, "Technology": 1.2},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 10,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G004",
+      "entity": "machine learning",
+      "description": "基于权重排序机器学习相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5, "Concept": 1.2},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 10,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G005",
+      "entity": "database",
+      "description": "基于权重排序数据库相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 10,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G006",
+      "entity": "embedding",
+      "description": "基于权重排序嵌入技术相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5, "Concept": 1.3},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 8,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G007",
+      "entity": "LLM",
+      "description": "基于权重排序大语言模型相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5, "Organization": 1.3},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 10,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G008",
+      "entity": "semantic search",
+      "description": "基于权重排序语义搜索相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5, "Concept": 1.2},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 8,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G009",
+      "entity": "entity extraction",
+      "description": "基于权重排序实体抽取相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 8,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G010",
+      "entity": "neural network",
+      "description": "基于权重排序神经网络相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 10,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G011",
+      "entity": "vector search",
+      "description": "基于权重排序向量搜索相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5, "Concept": 1.2},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 8,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G012",
+      "entity": "graph database",
+      "description": "基于权重排序图数据库相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5, "Organization": 1.3},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 10,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G013",
+      "entity": "retrieval system",
+      "description": "基于权重排序检索系统相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 8,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G014",
+      "entity": "knowledge base",
+      "description": "基于权重排序知识库相关推荐",
+      "weight_rules": {
+        "type_boost": {"Concept": 1.5, "Technology": 1.2},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 10,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G015",
+      "entity": "natural language",
+      "description": "基于权重排序自然语言相关推荐",
+      "weight_rules": {
+        "type_boost": {"Concept": 1.5, "Technology": 1.2},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 10,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G016",
+      "entity": "text analysis",
+      "description": "基于权重排序文本分析相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 8,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G017",
+      "entity": "indexing",
+      "description": "基于权重排序索引技术相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 8,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G018",
+      "entity": "relationship graph",
+      "description": "基于权重排序关系图谱相关推荐",
+      "weight_rules": {
+        "type_boost": {"Concept": 1.5, "Technology": 1.2},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 8,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G019",
+      "entity": "data pipeline",
+      "description": "基于权重排序数据管道相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 8,
+        "results_ordered": true
+      }
+    },
+    {
+      "id": "S4-G020",
+      "entity": "query engine",
+      "description": "基于权重排序查询引擎相关推荐",
+      "weight_rules": {
+        "type_boost": {"Technology": 1.5},
+        "recency_boost": 1.2
+      },
+      "validation": {
+        "min_results": 8,
+        "results_ordered": true
+      }
+    }
+  ]
+}

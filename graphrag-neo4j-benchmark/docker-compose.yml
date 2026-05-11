@@ -1,0 +1,119 @@
+version: '3.8'
+
+services:
+  graphrag:
+    build:
+      context: ./services/graphrag
+      dockerfile: Dockerfile
+    container_name: benchmark-graphrag
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+    volumes:
+      - graphrag-data:/home/graphrag/data
+      - ./config/graphrag:/home/graphrag/config
+    environment:
+      - GRAPHRAG_LLM_API_KEY=${GRAPHRAG_LLM_API_KEY:-dummy-key}
+      - GRAPHRAG_EMBEDDING_API_KEY=${GRAPHRAG_EMBEDDING_API_KEY:-dummy-key}
+      - GRAPHRAG_LLM_TYPE=openai
+      - GRAPHRAG_EMBEDDING_TYPE=openai
+      - GRAPHRAG_VECTOR_DIMENSION=1024
+      - GRAPHRAG_SIMILARITY_THRESHOLD=0.75
+      - GRAPHRAG_CACHE_ENABLED=true
+      - GRAPHRAG_SPARSE_INDEX_ENABLED=true
+    mem_limit: 16g
+    cpus: 4
+    networks:
+      - benchmark-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  neo4j:
+    build:
+      context: ./services/neo4j
+      dockerfile: Dockerfile
+    container_name: benchmark-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+      - "20074:20074"
+    volumes:
+      - neo4j-data:/data
+      - neo4j-logs:/logs
+      - neo4j-import:/import
+      - ./config/neo4j:/conf
+    environment:
+      - NEO4J_AUTH=neo4j/password
+      - NEO4J_PLUGINS=["apoc", "gds"]
+      - NEO4J_dbms_memory_heap_initial__size=8g
+      - NEO4J_dbms_memory_heap_max__size=8g
+      - NEO4J_dbms_memory_page__cache_size=8g
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.*,gds.*
+      - NEO4J_dbms_memory_off__heap_enabled=true
+      - NEO4J_dbms_memory_off__heap_max__size=4g
+      - NEO4J_browser_remote__content__hostname__allowed__list=*
+      - NEO4J_dbms_connector_bolt_thread__pool__max__size=200
+      - NEO4J_dbms_transaction_timeout=60s
+    mem_limit: 16g
+    cpus: 4
+    networks:
+      - benchmark-net
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p password 'RETURN 1' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  prometheus:
+    image: prom/prometheus:v2.47.0
+    container_name: benchmark-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=15d'
+      - '--web.enable-lifecycle'
+    networks:
+      - benchmark-net
+    depends_on:
+      - graphrag
+      - neo4j
+
+  grafana:
+    image: grafana/grafana:10.1.0
+    container_name: benchmark-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards
+      - grafana-data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    networks:
+      - benchmark-net
+    depends_on:
+      - prometheus
+
+volumes:
+  graphrag-data:
+  neo4j-data:
+  neo4j-logs:
+  neo4j-import:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  benchmark-net:
+    driver: bridge
